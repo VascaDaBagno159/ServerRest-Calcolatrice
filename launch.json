@@ -1,0 +1,17 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Avvia Server REST",
+            "request": "launch",
+            "mainClass": "serverrest.ServerRest",
+            "projectName": "ServerRest",
+            "classPaths": [
+                "${workspaceFolder}/bin",
+                "${workspaceFolder}/lib/*"
+            ],
+            "args": ""
+        }
+    ]
+}
