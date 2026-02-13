@@ -13,9 +13,9 @@ public class CalcolatriceServiceV2 extends CalcolatriceServiceV1 {
     /**
      * Esegue l'operazione matematica richiesta
      *
-     * @param operando1 Il primo operando
-     * @param operando2 Il secondo operando
-     * @param operatore L'operatore (SOMMA, SOTTRAZIONE, MOLTIPLICAZIONE,
+     * @param op1 Il primo operando
+     * @param op2 Il secondo operando
+     * @param oper L'operatore (SOMMA, SOTTRAZIONE, MOLTIPLICAZIONE,
      * DIVISIONE)
      * @return Il risultato dell'operazione
      * @throws IllegalArgumentException se l'operatore non è valido o divisione
@@ -32,7 +32,7 @@ public class CalcolatriceServiceV2 extends CalcolatriceServiceV1 {
 
             case "MODULO":
             case "MOD":
-            case "%":
+            case "|":
                 return op1 % op2;
 
 

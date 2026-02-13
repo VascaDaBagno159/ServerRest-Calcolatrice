@@ -34,8 +34,8 @@ public class ServerRest {
             HttpServer server = HttpServer.create(new InetSocketAddress(porta), 0);
             
             // Registra gli handler per gli endpoint
-            server.createContext("/api/v1/calcola/post", new PostHandlerV1());
-            server.createContext("/api/v1/calcola/get", new GetHandlerV1());
+            server.createContext("/api/v2/calcola/post", new PostHandlerV1());
+            server.createContext("/api/v2/calcola/get", new GetHandlerV2());
             
             // Endpoint di benvenuto
             server.createContext("/", ServerRest::gestisciBenvenuto);
@@ -51,12 +51,12 @@ public class ServerRest {
             System.out.println("Porta: " + porta);
             System.out.println();
             System.out.println("Endpoint disponibili:");
-            System.out.println("  - POST: http://localhost:" + porta + "/api/v1/calcola/post");
-            System.out.println("  - GET:  http://localhost:" + porta + "/api/v1/calcola/get");
+            System.out.println("  - POST: http://localhost:" + porta + "/api/v2/calcola/post");
+            System.out.println("  - GET:  http://localhost:" + porta + "/api/v2/calcola/get");
             System.out.println("  - Info: http://localhost:" + porta + "/");
             System.out.println();
             System.out.println("Operatori supportati:");
-            System.out.println("  SOMMA, SOTTRAZIONE, MOLTIPLICAZIONE, DIVISIONE");
+            System.out.println("  SOMMA, SOTTRAZIONE, MOLTIPLICAZIONE, DIVISIONE,MODULO,RADICEQUADRATA,POTENZA");
             System.out.println();
             System.out.println("Premi Ctrl+C per fermare il server");
             System.out.println("==============================================");
@@ -82,8 +82,8 @@ public class ServerRest {
         info.put("tecnologia", "Java + GSON");
         
         Map endpoints = new HashMap<>();
-        endpoints.put("POST", "/api/v1/calcola/post");
-        endpoints.put("GET", "/api/v1/calcola/get?operando1=X&operando2=Y&operatore=OP");
+        endpoints.put("POST", "/api/v2/calcola/post");
+        endpoints.put("GET", "/api/v2/calcola/get?operando1=X&operando2=Y&operatore=OP");
         info.put("endpoints", endpoints);
         
         Map operatori = new HashMap<>();
@@ -91,6 +91,9 @@ public class ServerRest {
         operatori.put("sottrazione", "SOTTRAZIONE o -");
         operatori.put("moltiplicazione", "MOLTIPLICAZIONE o * o X");
         operatori.put("divisione", "DIVISIONE o /");
+        operatori.put("potenza", "POTENZA o ^");
+        operatori.put("radiceQuadrata", "RADICEQUADRATA");
+        operatori.put("modulo", "MODULO o |");
         info.put("operatori_supportati", operatori);
         
         String jsonRisposta = gson.toJson(info);

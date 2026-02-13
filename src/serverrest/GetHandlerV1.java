@@ -24,7 +24,7 @@ import java.util.Map;
  */
 
 
-public class GetHandlerV1 implements HttpHandler {
+ class GetHandlerV1 implements HttpHandler {
     
     // Istanza Gson configurata per pretty printing
     private final Gson gson = new GsonBuilder()
